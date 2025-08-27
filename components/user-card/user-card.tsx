@@ -2,9 +2,8 @@ import React, { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ICooridnates } from "@/types/user";
-import { WeatherInfo } from "./weather-info/weather-info";
+import { WeatherInfo } from "../weather-info/weather-info";
 import { MailIcon, MapPinIcon, MarsIcon, VenusIcon } from "lucide-react";
-import { Button } from "../ui/button";
 
 interface Props {
   className?: string;

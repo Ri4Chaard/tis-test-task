@@ -1,14 +1,4 @@
-export interface IMinMaxTemp {
-  minTemp: number;
-  minTime: string;
-  maxTemp: number;
-  maxTime: string;
-}
-
-export function getMinMaxTemperature(
-  time: string[],
-  temperature: number[]
-): IMinMaxTemp {
+export function getMinMaxTemperature(time: string[], temperature: number[]) {
   if (time.length !== temperature.length) {
     throw new Error("Array time and temperature must be the same length");
   }

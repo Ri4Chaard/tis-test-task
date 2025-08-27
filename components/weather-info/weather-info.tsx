@@ -6,10 +6,10 @@ import {
   getParsedWeatherInfo,
   IParsedWeatherInfo,
 } from "@/lib/get-parsed-weather-info";
-import { Skeleton } from "../../ui/skeleton";
-import { Button } from "../../ui/button";
+import { Skeleton } from "../ui/skeleton";
+import { Button } from "../ui/button";
 import { WeatherModal } from "./weather-modal";
-import { ImageWithLoader } from "@/components/ui/image-with-loader";
+import { WeatherCard } from "./weather-card";
 
 interface Props {
   className?: string;
@@ -44,46 +44,12 @@ export const WeatherInfo: React.FC<Props> = ({
     }
   }, [weatherInfo]);
 
-  const currentTemperature =
-    parsedWeatherInfo?.currentTemperature +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
-  const maxTemperature =
-    parsedWeatherInfo?.minMaxTemperature.maxTemp +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
-  const minTemperature =
-    parsedWeatherInfo?.minMaxTemperature.minTemp +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       {!parsedWeatherInfo || isLoading ? (
         <Skeleton className="w-full h-[80px] rounded-xl bg-gray-200" />
       ) : (
-        <div className={"bg-white rounded-xl px-4 py-1 flex flex-col gap-2"}>
-          <div className="flex items-center gap-2">
-            <ImageWithLoader
-              src={parsedWeatherInfo.currentWeatherImage}
-              alt={parsedWeatherInfo.currentWeatherDescription}
-              width={32}
-              height={32}
-            />
-            <span>{parsedWeatherInfo.currentWeatherDescription}</span>
-          </div>
-          <div className="flex items-end justify-between">
-            <div className="text-2xl font-medium px-2">
-              {currentTemperature}
-            </div>
-            <div className="flex gap-1">
-              <div className="px-2">Max: {maxTemperature}</div>
-              <div className="px-2">Min: {minTemperature}</div>
-            </div>
-          </div>
-        </div>
+        <WeatherCard parsedWeatherInfo={parsedWeatherInfo} />
       )}
       <div className="flex gap-2">
         <Button disabled={isLoading || !parsedWeatherInfo} className="flex-1">

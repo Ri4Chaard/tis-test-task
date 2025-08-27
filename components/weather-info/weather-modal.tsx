@@ -25,29 +25,12 @@ export const WeatherModal: React.FC<Props> = ({
   location,
   parsedWeatherInfo,
 }) => {
-  const currentTemperature =
-    parsedWeatherInfo?.currentTemperature +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
-  const maxTemperature =
-    parsedWeatherInfo?.minMaxTemperature.maxTemp +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
-  const minTemperature =
-    parsedWeatherInfo?.minMaxTemperature.minTemp +
-    " " +
-    parsedWeatherInfo?.currentTemperatureUnits;
-
   const maxTemperatureDate = formatDateTime(
     parsedWeatherInfo?.minMaxTemperature.maxTime ?? ""
   );
   const minTemperatureDate = formatDateTime(
     parsedWeatherInfo?.minMaxTemperature.minTime ?? ""
   );
-
-  console.log(parsedWeatherInfo);
 
   return (
     <Dialog>
@@ -74,14 +57,18 @@ export const WeatherModal: React.FC<Props> = ({
                 {parsedWeatherInfo?.currentWeatherDescription}
               </span>
             </div>
-            <span className="text-4xl">{currentTemperature}</span>
+            <span className="text-4xl">
+              {parsedWeatherInfo?.currentTemperature}
+            </span>
           </div>
           <div className="flex flex-col gap-2 text-xl">
             <div>
-              Max temperature is {maxTemperature} at {maxTemperatureDate}
+              Max temperature is {parsedWeatherInfo?.minMaxTemperature.maxTemp}{" "}
+              at {maxTemperatureDate}
             </div>
             <div>
-              Min temperature is {minTemperature} at {minTemperatureDate}
+              Min temperature is {parsedWeatherInfo?.minMaxTemperature?.minTemp}{" "}
+              at {minTemperatureDate}
             </div>
           </div>
         </div>

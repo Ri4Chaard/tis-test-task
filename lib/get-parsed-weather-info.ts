@@ -1,13 +1,17 @@
 import { WMO_CODES } from "@/constants";
 import { IWeatherInfo } from "@/types/weather";
-import { getMinMaxTemperature, IMinMaxTemp } from "./get-min-max-temperature";
+import { getMinMaxTemperature } from "./get-min-max-temperature";
 
 export interface IParsedWeatherInfo {
-  currentTemperature: number;
-  currentTemperatureUnits: string;
+  currentTemperature: string;
   currentWeatherImage: string;
   currentWeatherDescription: string;
-  minMaxTemperature: IMinMaxTemp;
+  minMaxTemperature: {
+    minTemp: string;
+    minTime: string;
+    maxTemp: string;
+    maxTime: string;
+  };
 }
 
 export const getParsedWeatherInfo = (
@@ -28,10 +32,14 @@ export const getParsedWeatherInfo = (
   const currentTemperatureUnits = weatherInfo.current_weather_units.temperature;
 
   return {
-    currentTemperature,
-    currentTemperatureUnits,
+    currentTemperature: currentTemperature + " " + currentTemperatureUnits,
     currentWeatherImage: currentWeatherData.image,
     currentWeatherDescription: currentWeatherData.description,
-    minMaxTemperature: minMaxTemperature,
+    minMaxTemperature: {
+      maxTemp: minMaxTemperature.maxTemp + " " + currentTemperatureUnits,
+      minTemp: minMaxTemperature.minTemp + " " + currentTemperatureUnits,
+      maxTime: minMaxTemperature.maxTime,
+      minTime: minMaxTemperature.minTime,
+    },
   };
 };
