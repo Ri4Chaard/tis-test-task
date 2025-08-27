@@ -19,7 +19,6 @@ export const UsersList: React.FC<Props> = ({ className }) => {
     fetchUsers();
   }, []);
 
-  console.log(users);
   return (
     <div className={cn("flex flex-col gap-10 pt-20", className)}>
       <div className={cn("grid grid-cols-3 gap-4", className)}>

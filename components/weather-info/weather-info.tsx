@@ -10,6 +10,7 @@ import { Skeleton } from "../ui/skeleton";
 import { Button } from "../ui/button";
 import { WeatherModal } from "./weather-modal";
 import { WeatherCard } from "./weather-card";
+import { useUserDB } from "@/hooks/use-user-db";
 
 interface Props {
   className?: string;
@@ -32,6 +33,7 @@ export const WeatherInfo: React.FC<Props> = ({
   const [parsedWeatherInfo, setParsedWeatherInfo] =
     useState<IParsedWeatherInfo | null>(null);
   const { weatherInfo, isLoading, fetchWeather } = useWeather(coordinates);
+  const { saveUser } = useUserDB();
 
   useEffect(() => {
     fetchWeather();
@@ -52,7 +54,19 @@ export const WeatherInfo: React.FC<Props> = ({
         <WeatherCard parsedWeatherInfo={parsedWeatherInfo} />
       )}
       <div className="flex gap-2">
-        <Button disabled={isLoading || !parsedWeatherInfo} className="flex-1">
+        <Button
+          disabled={isLoading || !parsedWeatherInfo}
+          className="flex-1"
+          onClick={() => {
+            if (parsedWeatherInfo) {
+              saveUser({
+                ...userInfo,
+                coordinates,
+                weatherInfo: parsedWeatherInfo,
+              });
+            }
+          }}
+        >
           Save
         </Button>
         <WeatherModal
