@@ -1,5 +1,5 @@
 import { PageTitle } from "@/components/page-title";
-import { UsersList } from "../components/user-list/users-list";
+import { UsersList } from "../components/users-list";
 
 export default function Home() {
   return (

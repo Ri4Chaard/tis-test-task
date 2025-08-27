@@ -9,7 +9,7 @@ interface Props {
 export const UserCardSkeleton: React.FC<Props> = ({ className }) => {
   return (
     <Skeleton
-      className={cn("min-h-[200px] h-full rounded-xl", className)}
+      className={cn("min-h-[220px] h-full rounded-xl", className)}
     ></Skeleton>
   );
 };

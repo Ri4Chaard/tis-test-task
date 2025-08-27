@@ -23,5 +23,3 @@ export const useRandomUsers = () => {
 
   return { users, isLoading, fetchUsers };
 };
-
-export default { useRandomUsers };

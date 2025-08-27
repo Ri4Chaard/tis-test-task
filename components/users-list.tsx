@@ -3,10 +3,10 @@
 import React, { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { useRandomUsers } from "@/app/hooks/use-random-users";
-import { UserCard } from "./user-card";
-import { RANDOM_USERS_COUNT } from "@/app/constants";
-import { UserCardSkeleton } from "./user-card-skeleton";
+import { useRandomUsers } from "@/hooks/use-random-users";
+import { UserCard } from "./user-card/user-card";
+import { RANDOM_USERS_COUNT } from "@/constants";
+import { UserCardSkeleton } from "./user-card/user-card-skeleton";
 
 interface Props {
   className?: string;
@@ -30,8 +30,12 @@ export const UsersList: React.FC<Props> = ({ className }) => {
             lastName={user.name.last}
             gender={user.gender}
             email={user.email}
-            location={user.location.city}
+            location={user.location.city + ", " + user.location.country}
             image={user.picture.large}
+            coordinates={{
+              lat: user.location.coordinates.latitude,
+              lon: user.location.coordinates.longitude,
+            }}
           />
         ))}
         {isLoading &&
@@ -40,7 +44,7 @@ export const UsersList: React.FC<Props> = ({ className }) => {
           ))}
       </div>
       <Button className="max-w-64 w-full self-center" onClick={fetchUsers}>
-        Load users
+        Load more
       </Button>
     </div>
   );

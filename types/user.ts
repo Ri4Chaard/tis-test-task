@@ -54,3 +54,8 @@ export interface IRandomUser {
   };
   nat: string;
 }
+
+export interface ICooridnates {
+  lat: string;
+  lon: string;
+}
