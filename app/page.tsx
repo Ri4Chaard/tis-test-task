@@ -1,23 +1,11 @@
-"use client";
-
-import { useRandomUsers } from "./hooks/use-random-users";
+import { PageTitle } from "@/components/page-title";
+import { UsersList } from "../components/user-list/users-list";
 
 export default function Home() {
-  const { users, isLoading, fetchUsers } = useRandomUsers();
-
-  if (isLoading) {
-    return (
-      <main className="container mx-auto">
-        <div>LOADING ... </div>
-      </main>
-    );
-  }
-
-  console.log(users);
-
   return (
-    <main className="container mx-auto">
-      <button onClick={fetchUsers}>Load users</button>
+    <main className="container mx-auto py-10">
+      <PageTitle text="Home page" />
+      <UsersList />
     </main>
   );
 }

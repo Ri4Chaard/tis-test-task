@@ -1,7 +1,8 @@
+import { RANDOM_USERS_COUNT } from "../constants";
 import { IRandomUser } from "../types/user";
 
 export async function getRandomUsers(
-  count: number = 5
+  count: number = RANDOM_USERS_COUNT
 ): Promise<IRandomUser[]> {
   const res = await fetch(`/api/users?count=${count}`);
   const data = await res.json();
