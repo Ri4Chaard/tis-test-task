@@ -14,21 +14,25 @@ export const SavedUsersList: React.FC<Props> = ({ className }) => {
   const { users } = useUserDB();
   return (
     <div className={cn("flex flex-col gap-10 pt-5 xl:pt-20", className)}>
-      <Grid>
-        {users.map((user) => (
-          <UserCard
-            key={user.email}
-            firstName={user.firstName}
-            lastName={user.lastName}
-            gender={user.gender}
-            email={user.email}
-            location={user.location}
-            image={user.image}
-            coordinates={user.coordinates}
-            shouldHideSaveButton={true}
-          />
-        ))}
-      </Grid>
+      {users.length > 0 ? (
+        <Grid>
+          {users.map((user) => (
+            <UserCard
+              key={user.email}
+              firstName={user.firstName}
+              lastName={user.lastName}
+              gender={user.gender}
+              email={user.email}
+              location={user.location}
+              image={user.image}
+              coordinates={user.coordinates}
+              shouldHideSaveButton={true}
+            />
+          ))}
+        </Grid>
+      ) : (
+        <div className="w-full flex justify-center text-xl">No users saved</div>
+      )}
     </div>
   );
 };
