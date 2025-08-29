@@ -7,5 +7,5 @@ interface Props {
 }
 
 export const PageTitle: React.FC<Props> = ({ className, text }) => {
-  return <h1 className={cn("text-6xl font-bold", className)}>{text}</h1>;
+  return <h1 className={cn("text-3xl md:text-4xl xl:text-6xl font-bold", className)}>{text}</h1>;
 };

@@ -7,6 +7,7 @@ import { useRandomUsers } from "@/hooks/use-random-users";
 import { UserCard } from "./user-card/user-card";
 import { RANDOM_USERS_COUNT } from "@/constants";
 import { UserCardSkeleton } from "./user-card/user-card-skeleton";
+import { Grid } from "./ui/grid";
 
 interface Props {
   className?: string;
@@ -20,8 +21,8 @@ export const UsersList: React.FC<Props> = ({ className }) => {
   }, []);
 
   return (
-    <div className={cn("flex flex-col gap-10 pt-20", className)}>
-      <div className={cn("grid grid-cols-3 gap-4", className)}>
+    <div className={cn("flex flex-col gap-10 pt-5 xl:pt-20", className)}>
+      <Grid>
         {users.map((user) => (
           <UserCard
             key={user.id.value ?? user.email}
@@ -41,7 +42,7 @@ export const UsersList: React.FC<Props> = ({ className }) => {
           [...Array(RANDOM_USERS_COUNT)].map((_, index) => (
             <UserCardSkeleton key={index} />
           ))}
-      </div>
+      </Grid>
       <Button className="max-w-64 w-full self-center" onClick={fetchUsers}>
         Load more
       </Button>

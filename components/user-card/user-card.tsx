@@ -14,6 +14,7 @@ interface Props {
   email: string;
   image: string;
   coordinates: ICooridnates;
+  shouldHideSaveButton?: boolean;
 }
 
 export const UserCard: React.FC<Props> = ({
@@ -25,18 +26,19 @@ export const UserCard: React.FC<Props> = ({
   email,
   image,
   coordinates,
+  shouldHideSaveButton,
 }) => {
   const imagePlaceholder = firstName[0] + lastName[0];
 
   return (
     <div
       className={cn(
-        "min-h-[320px] h-full flex flex-col justify-center p-5 rounded-xl border bg-gray-100",
+        "min-h-[490px] sm:min-h-[320px] h-full flex flex-col justify-center p-5 rounded-xl border bg-gray-100",
         className
       )}
     >
       <div className="flex flex-col gap-4">
-        <div className="flex gap-5 items-center">
+        <div className="flex flex-col sm:flex-row gap-5 items-center">
           <Avatar className="size-32">
             <AvatarImage src={image} />
             <AvatarFallback className="text-2xl">
@@ -44,7 +46,7 @@ export const UserCard: React.FC<Props> = ({
             </AvatarFallback>
           </Avatar>
           <div className="flex flex-col gap-1 flex-1">
-            <h2 className="text-xl font-semibold">
+            <h2 className="text-3xl sm:text-xl font-semibold">
               {firstName + " " + lastName}
             </h2>
             <div className="flex items-center gap-1">
@@ -53,21 +55,22 @@ export const UserCard: React.FC<Props> = ({
               ) : (
                 <VenusIcon className="w-3 h-3" />
               )}
-              <span className="text-xs">{gender}</span>
+              <span className="sm:text-xs">{gender}</span>
             </div>
             <div className="flex items-center gap-1">
               <MailIcon className="w-3 h-3" />
-              <span className="text-sm">{email}</span>
+              <span className="sm:text-sm">{email}</span>
             </div>
             <div className="flex items-center gap-1 mt-2">
               <MapPinIcon className="w-3 h-3" />
-              <span className="font-medium">{location}</span>
+              <span className="text-lg sm:text-base font-medium">{location}</span>
             </div>
           </div>
         </div>
         <WeatherInfo
           coordinates={coordinates}
           userInfo={{ firstName, lastName, gender, location, email, image }}
+          shouldHideSaveButton={shouldHideSaveButton}
         />
       </div>
     </div>

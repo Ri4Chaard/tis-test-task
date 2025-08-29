@@ -1,5 +1,3 @@
-import { IParsedWeatherInfo } from "@/lib/get-parsed-weather-info";
-
 export interface IRandomUser {
   gender: string;
   name: {
@@ -65,7 +63,6 @@ export interface ISavedUser {
   email: string;
   image: string;
   coordinates: ICooridnates;
-  weatherInfo: IParsedWeatherInfo;
 }
 
 export interface ICooridnates {

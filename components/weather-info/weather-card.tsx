@@ -28,11 +28,11 @@ export const WeatherCard: React.FC<Props> = ({
         />
         <span>{parsedWeatherInfo.currentWeatherDescription}</span>
       </div>
-      <div className="flex items-end justify-between">
+      <div className="flex flex-row items-center sm:items-end justify-between">
         <div className="text-2xl font-medium px-2">
           {parsedWeatherInfo.currentTemperature}
         </div>
-        <div className="flex gap-1">
+        <div className="flex flex-col items-end sm:items-baseline sm:flex-row gap-1">
           <div className="px-2">
             Max: {parsedWeatherInfo.minMaxTemperature.maxTemp}
           </div>

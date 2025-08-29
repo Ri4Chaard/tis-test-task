@@ -45,7 +45,7 @@ export const WeatherModal: React.FC<Props> = ({
           <DialogDescription>{location}</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-10">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col gap-5 sm:gap-0 sm:flex-row justify-between items-center">
             <div className="flex items-center gap-2">
               <ImageWithLoader
                 src={parsedWeatherInfo?.currentWeatherImage ?? ""}
